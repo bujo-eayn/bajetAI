@@ -499,7 +499,7 @@ services:
       # Initialize the database settings with JWT_EXP
       - ./docker/supabase/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:Z
       # PGDATA directory is persisted between restarts
-      - db-data:/var/lib/postgresql/data:Z
+      - db-data-v2:/var/lib/postgresql/data:Z
       # Changes required for internal supabase data such as _analytics
       - ./docker/supabase/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:Z
       # Changes required for Analytics support
@@ -507,7 +507,7 @@ services:
       # Changes required for Pooler support
       - ./docker/supabase/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:Z
       # Use named volume to persist pgsodium decryption key between restarts
-      - db-config:/etc/postgresql-custom
+      - db-config-v2:/etc/postgresql-custom
     healthcheck:
       test:
         [
@@ -613,7 +613,7 @@ services:
       ]
 
 volumes:
-  db-config:
+  db-config-v2:
   deno-cache:
-  db-data:
+  db-data-v2:
   storage-data:
