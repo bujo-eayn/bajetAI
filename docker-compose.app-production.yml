@@ -1,0 +1,52 @@
+﻿name: bajetai-app
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Set the public Supabase API URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?Set the Supabase anon key}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?Set the public app URL}
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Set the public Supabase API URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?Set the Supabase anon key}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?Set the Supabase service role key}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set the AI provider key}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_DAILY_LIMIT: ${OPENAI_DAILY_LIMIT:-100}
+      INNGEST_DEV: "0"
+      INNGEST_BASE_URL: http://inngest:8288
+      INNGEST_EVENT_KEY: ${INNGEST_EVENT_KEY:?Set the Inngest event key}
+      INNGEST_SIGNING_KEY: ${INNGEST_SIGNING_KEY:?Set the Inngest signing key}
+    depends_on:
+      inngest:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    expose:
+      - "3000"
+
+  inngest:
+    image: inngest/inngest:v1.19.3
+    command: ["inngest", "start", "--sdk-url", "http://app:3000/api/inngest", "--poll-interval", "60"]
+    restart: unless-stopped
+    working_dir: /data
+    environment:
+      INNGEST_EVENT_KEY: ${INNGEST_EVENT_KEY:?Set the Inngest event key}
+      INNGEST_SIGNING_KEY: ${INNGEST_SIGNING_KEY:?Set the Inngest signing key}
+    volumes:
+      - inngest-data:/data
+    expose:
+      - "8288"
+
+volumes:
+  inngest-data:
+

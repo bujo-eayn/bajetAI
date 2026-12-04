@@ -22,6 +22,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { createClient } from '@supabase/supabase-js';
+import { createServerClient } from '@supabase/ssr';
 
 // Load environment variables from .env.local
 function loadEnvFile(filePath: string): void {
@@ -102,6 +103,9 @@ interface TestResult {
 interface AuthSession {
   accessToken: string;
   refreshToken: string;
+  // The app's API routes read the session from @supabase/ssr cookies, not a
+  // Bearer header, so requests must carry the same cookies a browser would.
+  cookie: string;
 }
 
 // =============================================================================
@@ -160,7 +164,17 @@ async function pollUntil<T>(
 // =============================================================================
 
 async function authenticate(email: string, password: string): Promise<AuthSession> {
-  const { data, error } = await supabase.auth.signInWithPassword({
+  // Sign in through @supabase/ssr with an in-memory cookie jar so we get the
+  // exact (possibly chunked) cookies the app's server client expects.
+  const jar = new Map<string, string>();
+  const ssrClient = createServerClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
+    cookies: {
+      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+      setAll: (cookies) => cookies.forEach(({ name, value }) => jar.set(name, value)),
+    },
+  });
+
+  const { data, error } = await ssrClient.auth.signInWithPassword({
     email,
     password,
   });
@@ -176,6 +190,7 @@ async function authenticate(email: string, password: string): Promise<AuthSessio
   return {
     accessToken: data.session.access_token,
     refreshToken: data.session.refresh_token,
+    cookie: [...jar].map(([name, value]) => `${name}=${value}`).join('; '),
   };
 }
 
@@ -197,6 +212,7 @@ async function uploadDocument(
     method: 'POST',
     headers: {
       Authorization: `Bearer ${auth.accessToken}`,
+      Cookie: auth.cookie,
     },
     body: formData,
   });
@@ -220,6 +236,7 @@ async function getDocumentStatus(
   const response = await fetch(`${CONFIG.baseUrl}/api/documents/${documentId}`, {
     headers: {
       Authorization: `Bearer ${auth.accessToken}`,
+      Cookie: auth.cookie,
     },
   });
 
@@ -236,6 +253,7 @@ async function publishDocument(documentId: string, auth: AuthSession): Promise<v
     method: 'POST',
     headers: {
       Authorization: `Bearer ${auth.accessToken}`,
+      Cookie: auth.cookie,
     },
   });
 
@@ -384,8 +402,14 @@ async function runTest(): Promise<void> {
     const startTime = Date.now();
     const testTitle = `E2E Test ADP ${new Date().toISOString()}`;
 
-    const uploadResult = await uploadDocument(CONFIG.testDocumentPath, testTitle, auth);
-    documentId = uploadResult.documentId;
+    // Resume against an already uploaded document (skips re-upload and lets
+    // the polling steps pass immediately if processing already finished).
+    if (process.env.TEST_DOCUMENT_ID) {
+      documentId = process.env.TEST_DOCUMENT_ID;
+    } else {
+      const uploadResult = await uploadDocument(CONFIG.testDocumentPath, testTitle, auth);
+      documentId = uploadResult.documentId;
+    }
     const duration = Date.now() - startTime;
 
     log(`Document uploaded: ${documentId}`, 'success');

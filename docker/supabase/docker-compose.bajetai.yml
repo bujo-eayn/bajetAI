@@ -1,0 +1,27 @@
+# bajetAI additions to the upstream Supabase self-hosting stack.
+# Usage (from docker/supabase): see docker/README.md
+services:
+  # Catches auth emails (sign-up confirmation, magic links). UI: http://localhost:8025
+  mail:
+    container_name: supabase-mail
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+
+  # Inngest dev server for background jobs. UI: http://localhost:8288
+  inngest:
+    container_name: bajetai-inngest
+    image: inngest/inngest:v1.13.6
+    restart: unless-stopped
+    # Poll the app every 60s instead of 5s to keep CPU/memory down on the laptop.
+    command: inngest dev -u http://host.docker.internal:3000/api/inngest --no-discovery --poll-interval 60
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8288:8288"
+
+  # Expose Postgres on the host for migrations/debugging (supavisor is not started).
+  db:
+    ports:
+      - "54322:5432"

@@ -11,6 +11,8 @@ import OpenAI from 'openai';
 
 // Environment configuration
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+// gpt-3.5-turbo was retired by OpenAI; use the same model as summarization.
+const TRANSLATION_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
 // Translation direction
 export type TranslationDirection = 'en-to-sw' | 'sw-to-en';
@@ -92,7 +94,7 @@ export async function translateText(
 
     const response = await client.chat.completions.create(
       {
-        model: 'gpt-3.5-turbo',
+        model: TRANSLATION_MODEL,
         messages: [
           {
             role: 'system',
@@ -104,7 +106,7 @@ export async function translateText(
           },
         ],
         temperature: 0.3, // Low temperature for accurate translation
-        max_tokens: Math.min(Math.ceil(text.length * 2), 4000), // Cap at 4000 for gpt-3.5-turbo (max 4096)
+        max_tokens: Math.min(Math.ceil(text.length * 2), 4000),
       },
       {
         signal: controller.signal as any,
@@ -136,7 +138,7 @@ export async function translateText(
       translatedText,
       sourceLanguage,
       targetLanguage,
-      modelVersion: 'gpt-3.5-turbo',
+      modelVersion: TRANSLATION_MODEL,
       confidence,
       characterCount,
       wordCount,

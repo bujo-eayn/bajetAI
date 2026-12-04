@@ -24,6 +24,11 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+
+# lockfiles (use pnpm-lock.yaml)
+package-lock.json
+yarn.lock
 
 # local env files
 .env
@@ -93,3 +98,8 @@ dev-docs/*
 
 nul
 build.log
+# self-hosted supabase (docker/supabase)
+docker/supabase/.env
+docker/supabase/volumes/db/data/
+docker/supabase/volumes/storage/*
+!docker/supabase/volumes/storage/.gitkeep
