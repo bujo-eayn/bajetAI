@@ -36,7 +36,7 @@ export function Sidebar() {
     <div className="flex h-full w-64 flex-col bg-gray-900">
       {/* Logo */}
       <div className="flex h-16 items-center px-6">
-        <h1 className="text-xl font-bold text-white">bajetAI</h1>
+        <h1 className="text-xl font-bold text-white">UshirikiHub</h1>
       </div>
 
       {/* Navigation */}

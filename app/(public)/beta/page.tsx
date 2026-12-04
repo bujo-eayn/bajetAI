@@ -33,8 +33,8 @@ export default function BetaPage() {
           </div>
           <p className="text-xl text-muted-foreground">
             {language === 'en'
-              ? 'bajetAI is currently in public beta testing. This page explains what that means for you, how we handle your data, and how you can help improve the platform.'
-              : 'bajetAI iko katika awamu ya majaribio ya umma (beta). Ukurasa huu unaelezea maana yake kwako, jinsi tunavyoshughulikia data yako, na jinsi unavyoweza kusaidia kuboresha jukwaa.'}
+              ? 'UshirikiHub is currently in public beta testing. This page explains what that means for you, how we handle your data, and how you can help improve the platform.'
+              : 'UshirikiHub iko katika awamu ya majaribio ya umma (beta). Ukurasa huu unaelezea maana yake kwako, jinsi tunavyoshughulikia data yako, na jinsi unavyoweza kusaidia kuboresha jukwaa.'}
           </p>
         </div>
 
@@ -66,8 +66,8 @@ export default function BetaPage() {
           <div className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
               {language === 'en'
-                ? 'Beta software is a pre-release version that is functionally complete but still undergoing testing. On bajetAI in beta:'
-                : 'Programu ya beta ni toleo la kabla ya kutolewa ambalo kimsingi limekamilika lakini bado linapitia majaribio. Kwenye bajetAI katika beta:'}
+                ? 'Beta software is a pre-release version that is functionally complete but still undergoing testing. On UshirikiHub in beta:'
+                : 'Programu ya beta ni toleo la kabla ya kutolewa ambalo kimsingi limekamilika lakini bado linapitia majaribio. Kwenye UshirikiHub katika beta:'}
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>
@@ -104,8 +104,8 @@ export default function BetaPage() {
           </div>
           <p className="text-muted-foreground leading-relaxed">
             {language === 'en'
-              ? 'Your feedback is essential to improving bajetAI before the full launch. You can reach us through:'
-              : 'Maoni yako ni muhimu kwa kuboresha bajetAI kabla ya uzinduzi kamili. Unaweza kuwasiliana nasi kupitia:'}
+              ? 'Your feedback is essential to improving UshirikiHub before the full launch. You can reach us through:'
+              : 'Maoni yako ni muhimu kwa kuboresha UshirikiHub kabla ya uzinduzi kamili. Unaweza kuwasiliana nasi kupitia:'}
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 text-muted-foreground">
             <li>
@@ -145,8 +145,8 @@ export default function BetaPage() {
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
               {language === 'en'
-                ? 'bajetAI complies with the Data Protection Act of Kenya (2019) (Cap. 411C). During the beta phase, we process limited user data to enable platform functionality and to improve the service. Here is what you need to know:'
-                : 'bajetAI inazingatia Sheria ya Ulinzi wa Data ya Kenya (2019) (Sura. 411C). Wakati wa awamu ya beta, tunachakata data ndogo ya watumiaji ili kuwezesha utendaji wa jukwaa na kuboresha huduma. Hapa kuna unachohitaji kujua:'}
+                ? 'UshirikiHub complies with the Data Protection Act of Kenya (2019) (Cap. 411C). During the beta phase, we process limited user data to enable platform functionality and to improve the service. Here is what you need to know:'
+                : 'UshirikiHub inazingatia Sheria ya Ulinzi wa Data ya Kenya (2019) (Sura. 411C). Wakati wa awamu ya beta, tunachakata data ndogo ya watumiaji ili kuwezesha utendaji wa jukwaa na kuboresha huduma. Hapa kuna unachohitaji kujua:'}
             </p>
 
             <div className="rounded-lg border bg-muted/40 p-5 space-y-5">

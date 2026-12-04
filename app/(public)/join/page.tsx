@@ -60,7 +60,7 @@ function JoinPageInner() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                 <User className="h-6 w-6 text-primary" />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">Join bajetAI</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Join UshirikiHub</h1>
               <p className="text-sm text-muted-foreground">
                 Enter your email to receive a magic link. No password required.
                 You&apos;ll be assigned a random anonymous username automatically.

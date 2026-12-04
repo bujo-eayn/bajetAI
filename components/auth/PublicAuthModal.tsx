@@ -77,7 +77,7 @@ export function PublicAuthModal({
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
-                Join bajetAI
+                Join UshirikiHub
               </DialogTitle>
               <DialogDescription>
                 Enter your email{reason ? ` ${reason}` : ''}. We&apos;ll send a

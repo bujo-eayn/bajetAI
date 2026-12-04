@@ -42,8 +42,8 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-semibold">{language === 'en' ? 'Privacy Policy' : 'Sera ya Faragha'}</h2>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'bajetAI is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information while you engage with public matters on our platform.'
-                : 'bajetAI imejitolea kulinda faragha yako. Sera hii ya Faragha inaelezea jinsi tunavyokusanya, kutumia, na kulinda taarifa zako unapotumia jukwaa letu kushiriki katika masuala ya umma.'}
+                ? 'UshirikiHub is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information while you engage with public matters on our platform.'
+                : 'UshirikiHub imejitolea kulinda faragha yako. Sera hii ya Faragha inaelezea jinsi tunavyokusanya, kutumia, na kulinda taarifa zako unapotumia jukwaa letu kushiriki katika masuala ya umma.'}
             </p>
           </section>
 
@@ -60,8 +60,8 @@ export default function PrivacyPage() {
             <h3 className="text-xl font-semibold">{language === 'en' ? 'How We Use Your Information' : 'Jinsi Tunavyotumia Taarifa Zako'}</h3>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'Your information is used to enhance your experience on bajetAI and to improve platform services. We do not sell or share personal information with third parties.'
-                : 'Taarifa zako zinatumika kuboresha uzoefu wako kwenye bajetAI na kuimarisha huduma za jukwaa. Hatuuzi au kushiriki taarifa zako za kibinafsi na wahusika wa tatu.'}
+                ? 'Your information is used to enhance your experience on UshirikiHub and to improve platform services. We do not sell or share personal information with third parties.'
+                : 'Taarifa zako zinatumika kuboresha uzoefu wako kwenye UshirikiHub na kuimarisha huduma za jukwaa. Hatuuzi au kushiriki taarifa zako za kibinafsi na wahusika wa tatu.'}
             </p>
           </section>
 
@@ -85,8 +85,8 @@ export default function PrivacyPage() {
             </div>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'bajetAI operates in compliance with the Data Protection Act of Kenya (2019) (Cap. 411C). During the current beta phase, we collect limited data to enable functionality and improve the platform. All data processing is conducted lawfully, fairly, and transparently.'
-                : 'bajetAI inafanya kazi kwa kuzingatia Sheria ya Ulinzi wa Data ya Kenya (2019) (Sura. 411C). Wakati wa awamu ya sasa ya beta, tunakusanya data ndogo ili kuwezesha utendaji na kuboresha jukwaa. Uchakataji wote wa data unafanywa kwa njia ya kisheria, ya haki, na ya uwazi.'}
+                ? 'UshirikiHub operates in compliance with the Data Protection Act of Kenya (2019) (Cap. 411C). During the current beta phase, we collect limited data to enable functionality and improve the platform. All data processing is conducted lawfully, fairly, and transparently.'
+                : 'UshirikiHub inafanya kazi kwa kuzingatia Sheria ya Ulinzi wa Data ya Kenya (2019) (Sura. 411C). Wakati wa awamu ya sasa ya beta, tunakusanya data ndogo ili kuwezesha utendaji na kuboresha jukwaa. Uchakataji wote wa data unafanywa kwa njia ya kisheria, ya haki, na ya uwazi.'}
             </p>
             <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
               <div>
@@ -119,8 +119,8 @@ export default function PrivacyPage() {
                 </h4>
                 <p>
                   {language === 'en'
-                    ? 'You may request deletion of any personal data associated with your use of bajetAI at any time by contacting privacy@bajetai.go.ke. Requests will be processed within 30 days in line with the Data Protection Act of Kenya 2019. Note that anonymized aggregate analytics cannot be individually deleted as they contain no identifying information.'
-                    : 'Unaweza kuomba kufutwa kwa data yoyote ya kibinafsi inayohusiana na matumizi yako ya bajetAI wakati wowote kwa kuwasiliana na privacy@bajetai.go.ke. Maombi yatashughulikiwa ndani ya siku 30 kwa mujibu wa Sheria ya Ulinzi wa Data ya Kenya 2019. Kumbuka kwamba takwimu za jumla bila jina haziwezi kufutwa kibinafsi kwani hazina taarifa yoyote ya utambulisho.'}
+                    ? 'You may request deletion of any personal data associated with your use of UshirikiHub at any time by contacting privacy@bajetai.go.ke. Requests will be processed within 30 days in line with the Data Protection Act of Kenya 2019. Note that anonymized aggregate analytics cannot be individually deleted as they contain no identifying information.'
+                    : 'Unaweza kuomba kufutwa kwa data yoyote ya kibinafsi inayohusiana na matumizi yako ya UshirikiHub wakati wowote kwa kuwasiliana na privacy@bajetai.go.ke. Maombi yatashughulikiwa ndani ya siku 30 kwa mujibu wa Sheria ya Ulinzi wa Data ya Kenya 2019. Kumbuka kwamba takwimu za jumla bila jina haziwezi kufutwa kibinafsi kwani hazina taarifa yoyote ya utambulisho.'}
                 </p>
               </div>
             </div>

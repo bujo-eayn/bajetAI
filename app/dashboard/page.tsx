@@ -53,7 +53,7 @@ export default function DashboardPage() {
             Dashboard
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            Welcome to the bajetAI official dashboard
+            Welcome to the UshirikiHub official dashboard
           </p>
         </div>
 

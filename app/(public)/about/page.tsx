@@ -36,8 +36,8 @@ export default function AboutPage() {
           <h1 className="text-4xl font-bold tracking-tight">{t('nav.about')}</h1>
           <p className="text-xl text-muted-foreground">
             {language === 'en'
-              ? 'bajetAI is an agentic AI platform that enables meaningful public engagement with complex public-interest matters through summaries, translations, conversational access, and feedback intelligence.'
-              : 'bajetAI ni jukwaa la akili bandia linalowawezesha wananchi kushiriki kikamilifu katika masuala changamano ya umma kwa kutumia muhtasari, tafsiri, mazungumzo, na uchambuzi wa mrejesho.'}
+              ? 'UshirikiHub is an agentic AI platform that enables meaningful public engagement with complex public-interest matters through summaries, translations, conversational access, and feedback intelligence.'
+              : 'UshirikiHub ni jukwaa la akili bandia linalowawezesha wananchi kushiriki kikamilifu katika masuala changamano ya umma kwa kutumia muhtasari, tafsiri, mazungumzo, na uchambuzi wa mrejesho.'}
           </p>
         </div>
 
@@ -49,8 +49,8 @@ export default function AboutPage() {
           </div>
           <p className="text-muted-foreground leading-relaxed">
             {language === 'en'
-              ? 'bajetAI empowers the public and organizations to engage effectively with public-interest matters using AI-powered summaries, translations, interactive tools, and feedback intelligence. Informed participation leads to better outcomes for society.'
-              : 'bajetAI huwawezesha wananchi na mashirika kushiriki kikamilifu katika masuala ya umma kwa kutumia muhtasari, tafsiri, zana shirikishi, na uchambuzi wa mrejesho unaotumia akili bandia (AI). Ushiriki wenye uelewa huleta matokeo bora kwa jamii.'}
+              ? 'UshirikiHub empowers the public and organizations to engage effectively with public-interest matters using AI-powered summaries, translations, interactive tools, and feedback intelligence. Informed participation leads to better outcomes for society.'
+              : 'UshirikiHub huwawezesha wananchi na mashirika kushiriki kikamilifu katika masuala ya umma kwa kutumia muhtasari, tafsiri, zana shirikishi, na uchambuzi wa mrejesho unaotumia akili bandia (AI). Ushiriki wenye uelewa huleta matokeo bora kwa jamii.'}
           </p>
         </section>
 
@@ -99,8 +99,8 @@ export default function AboutPage() {
           </div>
           <p className="text-muted-foreground leading-relaxed">
             {language === 'en'
-              ? 'bajetAI serves both the public and organizations seeking to understand, discuss, and contribute to matters of public interest. We make complex documents accessible, understandable, and participatory for all stakeholders.'
-              : 'bajetAI inawahudumia wananchi na mashirika yanayotaka kuelewa, kujadili, na kuchangia masuala ya umma. Tunafanya hati changamano zipatikane, zieleweke, na kushirikisha umma kwa pande zote.'}
+              ? 'UshirikiHub serves both the public and organizations seeking to understand, discuss, and contribute to matters of public interest. We make complex documents accessible, understandable, and participatory for all stakeholders.'
+              : 'UshirikiHub inawahudumia wananchi na mashirika yanayotaka kuelewa, kujadili, na kuchangia masuala ya umma. Tunafanya hati changamano zipatikane, zieleweke, na kushirikisha umma kwa pande zote.'}
           </p>
         </section>
       </div>

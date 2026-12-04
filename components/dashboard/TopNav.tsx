@@ -67,7 +67,7 @@ export function TopNav() {
 
         {/* Mobile logo */}
         <div className="lg:hidden">
-          <h1 className="text-lg font-bold text-gray-900">bajetAI</h1>
+          <h1 className="text-lg font-bold text-gray-900">UshirikiHub</h1>
         </div>
 
         {/* Right side - User menu */}

@@ -42,8 +42,8 @@ export default function TermsPage() {
             <h2 className="text-2xl font-semibold">{language === 'en' ? 'Terms of Service' : 'Masharti ya Huduma'}</h2>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'By accessing and using bajetAI, you agree to comply with these Terms of Service and all applicable laws and regulations.'
-                : 'Kwa kufikia na kutumia bajetAI, unakubali kufuata Masharti haya ya Huduma na sheria na kanuni zote zinazotumika.'}
+                ? 'By accessing and using UshirikiHub, you agree to comply with these Terms of Service and all applicable laws and regulations.'
+                : 'Kwa kufikia na kutumia UshirikiHub, unakubali kufuata Masharti haya ya Huduma na sheria na kanuni zote zinazotumika.'}
             </p>
           </section>
 
@@ -51,8 +51,8 @@ export default function TermsPage() {
             <h3 className="text-xl font-semibold">{language === 'en' ? 'Use of Service' : 'Matumizi ya Huduma'}</h3>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'bajetAI provides access to information on public matters and AI-generated summaries for informational purposes. The summaries are automatically generated and should not be considered official statements from any organization or institution.'
-                : 'bajetAI inatoa ufikiaji wa taarifa kuhusu masuala ya umma na muhtasari uliozalishwa na AI kwa madhumuni ya habari. Muhtasari unazalishwa kiotomatiki na haipaswi kuchukuliwa kama taarifa rasmi kutoka shirika au taasisi yoyote.'}
+                ? 'UshirikiHub provides access to information on public matters and AI-generated summaries for informational purposes. The summaries are automatically generated and should not be considered official statements from any organization or institution.'
+                : 'UshirikiHub inatoa ufikiaji wa taarifa kuhusu masuala ya umma na muhtasari uliozalishwa na AI kwa madhumuni ya habari. Muhtasari unazalishwa kiotomatiki na haipaswi kuchukuliwa kama taarifa rasmi kutoka shirika au taasisi yoyote.'}
             </p>
           </section>
 

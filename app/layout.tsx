@@ -6,7 +6,7 @@ import { Providers } from '@/components/providers/Providers';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'bajetAI - Budget Transparency Platform',
+  title: 'UshirikiHub - Budget Transparency Platform',
   description: 'AI-Powered Budget Transparency Platform for County & National Governments',
 };
 

@@ -30,7 +30,7 @@ export async function GET() {
     // Everything is working
     return NextResponse.json({
       status: 'ok',
-      message: 'bajetAI is running',
+      message: 'UshirikiHub is running',
       database: 'connected',
       timestamp: new Date().toISOString(),
     });

@@ -33,7 +33,7 @@ export function PublicHeader() {
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
         >
           <FileText className="h-6 w-6 text-primary" aria-hidden="true" />
-          <span className="text-xl font-bold">bajetAI</span>
+          <span className="text-xl font-bold">UshirikiHub</span>
         </Link>
 
         {/* Desktop Navigation - Center */}

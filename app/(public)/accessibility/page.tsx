@@ -51,8 +51,8 @@ export default function AccessibilityPage() {
             </div>
             <p className="text-muted-foreground leading-relaxed">
               {language === 'en'
-                ? 'bajetAI provides content in English and Swahili, with AI-powered translations to ensure access for diverse audiences.'
-                : 'bajetAI inatoa maudhui kwa Kiingereza na Kiswahili, pamoja na tafsiri zinazotumia AI kuhakikisha ufikiaji kwa hadhira mbalimbali.'}
+                ? 'UshirikiHub provides content in English and Swahili, with AI-powered translations to ensure access for diverse audiences.'
+                : 'UshirikiHub inatoa maudhui kwa Kiingereza na Kiswahili, pamoja na tafsiri zinazotumia AI kuhakikisha ufikiaji kwa hadhira mbalimbali.'}
             </p>
           </section>
 

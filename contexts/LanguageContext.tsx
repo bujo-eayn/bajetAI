@@ -148,7 +148,7 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.terms': 'Terms',
     'footer.accessibility': 'Accessibility',
     'footer.copyright':
-      '© 2025 bajetAI – iLabAfrica',
+      '© 2025 UshirikiHub – iLabAfrica',
 
     // Errors
     'error.somethingWentWrong': 'Something went wrong',
@@ -322,7 +322,7 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.terms': 'Masharti',
     'footer.accessibility': 'Ufikiaji',
     'footer.copyright':
-      '© 2025 bajetAI – iLabAfrica',
+      '© 2025 UshirikiHub – iLabAfrica',
 
     // Errors
     'error.somethingWentWrong': 'Kuna hitilafu imetokea',
