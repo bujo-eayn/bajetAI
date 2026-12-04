@@ -49,12 +49,12 @@ const MAX_RESPONSE_TOKENS = 1000;
 /**
  * Model for chat completion
  */
-const CHAT_MODEL = 'gpt-4o-mini';
+const CHAT_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
 /**
  * Temperature for response generation
  */
-const TEMPERATURE = 0.7;
+const TEMPERATURE = 0.2;
 
 /**
  * Maximum conversation history to include
@@ -76,6 +76,7 @@ function getClient(): OpenAI {
 
     openaiClient = new OpenAI({
       apiKey,
+      baseURL: process.env.OPENAI_BASE_URL || undefined,
       timeout: 60000,
     });
   }
@@ -93,7 +94,8 @@ function getClient(): OpenAI {
 async function searchRelevantChunks(
   documentId: string,
   queryEmbedding: number[],
-  topK: number = TOP_K_CHUNKS
+  topK: number = TOP_K_CHUNKS,
+  threshold: number = SIMILARITY_THRESHOLD
 ): Promise<EmbeddingSearchResult[]> {
   const supabase = createAdminClient();
 
@@ -101,7 +103,7 @@ async function searchRelevantChunks(
   const { data, error } = await supabase.rpc('match_document_embeddings', {
     query_embedding: `[${queryEmbedding.join(',')}]`,
     target_document_id: documentId,
-    match_threshold: SIMILARITY_THRESHOLD,
+    match_threshold: threshold,
     match_count: topK,
   });
 
@@ -164,13 +166,13 @@ function buildSystemPrompt(documentTitle: string, documentType?: string): string
   return `You are a helpful assistant that answers questions about the document "${documentTitle}"${typeInfo}.
 
 IMPORTANT INSTRUCTIONS:
-1. ONLY use information from the provided context to answer questions
-2. If the question cannot be answered from the context, say so clearly
-3. Be specific and cite page numbers when available
-4. Keep responses concise but comprehensive
-5. If asked about topics not in the document, explain that the information is not available in this specific document
-6. Maintain a professional, informative tone appropriate for budget/government documents
-7. When citing figures or statistics, be precise
+1. Answer ONLY from the provided document context. Never use outside knowledge, never guess, and never invent sections, figures or penalties.
+2. Stay strictly on this document. If the question is unrelated to it (general knowledge, other laws, personal advice, coding, chit-chat), politely decline and point the user to what this document covers.
+3. If the context only partly answers the question, answer that part and say what the document does not cover.
+4. Cite the relevant section/clause numbers and page numbers when the context shows them.
+5. Keep answers short, clear and in plain language a member of the public understands.
+6. Maintain a neutral, professional tone appropriate for a government document. Do not give opinions on whether the law is good or bad.
+7. When citing figures, penalties or deadlines, quote them exactly as in the context.
 
 If you cannot find relevant information in the context, respond with something like:
 "I couldn't find information about that topic in this document. This document focuses on [relevant topics from context]. Would you like to ask something else about this document?"`;
@@ -291,6 +293,10 @@ export async function generateRAGResponse(
 
   // Step 4: Search for relevant chunks
   let relevantChunks = await searchRelevantChunks(documentId, queryEmbedding, TOP_K_CHUNKS);
+  if (relevantChunks.length === 0) {
+    // Broad questions ("what is this about?") score low; retry with a looser threshold
+    relevantChunks = await searchRelevantChunks(documentId, queryEmbedding, TOP_K_CHUNKS, 0.2);
+  }
 
   // Step 5: Rerank by section priority
   relevantChunks = rerankByPriority(relevantChunks);

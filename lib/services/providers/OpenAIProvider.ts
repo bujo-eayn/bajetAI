@@ -72,6 +72,7 @@ export class OpenAIProvider implements AIProvider {
 
       this.client = new OpenAI({
         apiKey,
+        baseURL: process.env.OPENAI_BASE_URL || undefined,
         timeout: OPENAI_TIMEOUT_MS,
         maxRetries: 0, // We handle retries manually
       });

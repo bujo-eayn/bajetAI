@@ -22,7 +22,7 @@ import type { EmbeddingChunk } from '../utils/sectionChunker';
  * OpenAI embedding model configuration
  * text-embedding-3-small: 1536 dimensions, $0.02 per 1M tokens
  */
-const EMBEDDING_MODEL = 'text-embedding-3-small';
+const EMBEDDING_MODEL = process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small';
 const EMBEDDING_DIMENSIONS = 1536;
 
 /**
@@ -98,6 +98,7 @@ function getClient(): OpenAI {
 
     openaiClient = new OpenAI({
       apiKey,
+      baseURL: process.env.OPENAI_BASE_URL || undefined,
       timeout: EMBEDDING_TIMEOUT_MS,
       maxRetries: 0, // We handle retries manually
     });
@@ -193,7 +194,9 @@ async function generateEmbeddingsBatch(
   });
 
   // Sort by index to ensure correct order
-  const sortedData = response.data.sort((a, b) => a.index - b.index);
+  const sortedData = response.data
+    .map((item, i) => ({ ...item, index: item.index ?? i }))
+    .sort((a, b) => a.index - b.index);
   const embeddings = sortedData.map((item) => item.embedding);
   const tokens = response.usage?.total_tokens || 0;
 

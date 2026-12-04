@@ -18,7 +18,7 @@ function getClient(): OpenAI {
     throw new Error('OPENAI_API_KEY not configured');
   }
   if (!client) {
-    client = new OpenAI({ apiKey: OPENAI_API_KEY });
+    client = new OpenAI({ apiKey: OPENAI_API_KEY, baseURL: process.env.OPENAI_BASE_URL || undefined, });
   }
   return client;
 }
@@ -62,7 +62,7 @@ export async function summarizeWithOpenAI(
 
     const response = await client.chat.completions.create(
       {
-        model: 'gpt-4o-mini',
+        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
         messages: [
           {
             role: 'system',
