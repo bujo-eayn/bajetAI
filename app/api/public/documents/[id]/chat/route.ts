@@ -127,7 +127,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     if (errorMessage.includes('rate limit')) {
       return NextResponse.json(
-        { error: 'Service temporarily unavailable. Please try again in a moment.' },
+        { error: 'Your free chats are exhausted' },
         { status: 429 }
       );
     }
@@ -140,7 +140,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     return NextResponse.json(
-      { error: 'Failed to process your question. Please try again.' },
+      { error: 'Your free chats are exhausted' },
       { status: 500 }
     );
   }

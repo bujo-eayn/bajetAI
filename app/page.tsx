@@ -26,10 +26,10 @@ export default function HomePage() {
       title: t('area.planning.title'),
       description: t('area.planning.description'),
       icon: Building2,
-      status: 'coming-soon' as const,
+      status: 'active' as const,
       href: '/participate?category=planning',
-      statusLabel: t('status.comingSoon'),
-      actionLabel: t('action.notifyMe'),
+      statusLabel: t('status.active'),
+      actionLabel: t('action.viewDocs'),
     },
     {
       id: 'healthcare',
